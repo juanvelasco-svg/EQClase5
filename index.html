@@ -1,0 +1,1843 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Elementos de Química | Clase 5: Compuestos Moleculares</title>
+    <style>
+        /* ===== VARIABLES Y RESET (PALETA ORIGINAL EXACTA) ===== */
+        :root {
+            --eq-gold: #E8B800;
+            --eq-dark: #0B2A3A;
+            --eq-blue: #1A4A5A;
+            --eq-light: #2A6A7A;
+            --accent: #E94560;
+            --text: #1e3c4a;
+            --white: #ffffff;
+            --sand: #f4e9c1;
+            --shadow: rgba(0, 0, 0, 0.15);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e8f0f2 0%, #c8d8dc 100%);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: linear-gradient(135deg, var(--eq-dark) 0%, var(--eq-light) 100%);
+            color: var(--white);
+            padding: 2rem 1.5rem;
+            text-align: center;
+            box-shadow: 0 6px 20px var(--shadow);
+            border-bottom: 5px solid var(--eq-gold);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.5rem;
+        }
+        .logo-EQ {
+            width: 120px;
+            height: auto;
+            background: var(--white);
+            border-radius: 50%;
+            padding: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.2rem;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+            color: var(--eq-gold);
+        }
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        /* ===== NAV ===== */
+        .nav-container {
+            background: var(--eq-dark);
+            padding: 0.8rem 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .nav-btn {
+            background: var(--white);
+            color: var(--eq-dark);
+            border: none;
+            padding: 0.6rem 1.1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+            font-size: 0.9rem;
+        }
+        .nav-btn:hover,
+        .nav-btn.active {
+            background: var(--eq-gold);
+            color: var(--eq-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        /* ===== CONTENEDOR ===== */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 24px var(--shadow);
+            border-left: 6px solid var(--eq-gold);
+            transition: transform 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+        }
+
+        h2 {
+            color: var(--eq-blue);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 3px solid var(--eq-gold);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 2rem;
+        }
+        h3 {
+            color: var(--eq-light);
+            margin: 1.5rem 0 1rem;
+            font-size: 1.45rem;
+        }
+
+        /* ===== CAJAS DE INFORMACIÓN ===== */
+        .info-box {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-left: 5px solid #2196f3;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 12px 12px 0;
+        }
+        .tip-box {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffe69c 100%);
+            border-left: 5px solid #ffc107;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 12px 12px 0;
+        }
+        .bio-box {
+            background: linear-gradient(135deg, #d1ecf1 0%, #a8dadc 100%);
+            border-left: 5px solid #17a2b8;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 12px 12px 0;
+        }
+        .pharma-box {
+            background: linear-gradient(135deg, #f8d7da 0%, #f1aeb5 100%);
+            border-left: 5px solid #dc3545;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 12px 12px 0;
+        }
+        .problem-box {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border-left: 5px solid #28a745;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 12px 12px 0;
+        }
+
+        /* ===== TABLAS ===== */
+        .table-responsive {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin: 1.5rem 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--white);
+            min-width: 520px;
+        }
+        th {
+            background: linear-gradient(135deg, var(--eq-blue), var(--eq-light));
+            color: var(--white);
+            padding: 1rem 1.2rem;
+            text-align: left;
+            font-weight: 600;
+        }
+        td {
+            padding: 0.9rem 1.2rem;
+            border-bottom: 1px solid #eee;
+        }
+        tr:hover td {
+            background: #f8fff0;
+        }
+
+        /* ===== PESTAÑAS INTERNAS ===== */
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .tab {
+            background: var(--sand);
+            border: none;
+            padding: 0.8rem 1.3rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            color: var(--eq-dark);
+        }
+        .tab.active {
+            background: var(--eq-gold);
+            color: var(--eq-dark);
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        /* ===== GRID DE TARJETAS PARA EJEMPLOS ===== */
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.2rem;
+            margin: 1.5rem 0;
+        }
+        .example-card {
+            background: #f9fbfc;
+            border: 2px solid var(--eq-gold);
+            border-radius: 12px;
+            padding: 1.2rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+        }
+        .example-card h4 {
+            color: var(--eq-blue);
+            margin-bottom: 0.6rem;
+            font-size: 1.15rem;
+            border-bottom: 2px solid var(--sand);
+            padding-bottom: 0.4rem;
+        }
+
+        /* ===== BOTONES DE DESCARGA Y ENLACES ===== */
+        .action-btn {
+            display: inline-block;
+            background: var(--eq-blue);
+            color: var(--white);
+            text-decoration: none;
+            padding: 0.7rem 1.4rem;
+            border-radius: 25px;
+            font-weight: 600;
+            margin: 0.4rem 0.5rem 0.4rem 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 8px var(--shadow);
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+        .action-btn:hover {
+            background: var(--eq-gold);
+            color: var(--eq-dark);
+            transform: translateY(-2px);
+        }
+        .action-btn.secondary {
+            background: var(--eq-light);
+        }
+
+        .pdf-viewer-frame {
+            width: 100%;
+            height: 520px;
+            border: 3px solid var(--eq-gold);
+            border-radius: 12px;
+            background: #f4f4f4;
+            margin-top: 1rem;
+        }
+
+        /* ===== CALCULADORAS ===== */
+        .calculator {
+            background: linear-gradient(135deg, #fff9f5 0%, #fff0e8 100%);
+            border: 3px solid var(--eq-gold);
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        .calc-title {
+            color: var(--eq-blue);
+            font-size: 1.6rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .calc-input-group {
+            margin: 1rem 0;
+        }
+        .calc-input-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+        }
+        .calc-input-group input,
+        .calc-input-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid var(--sand);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        .calc-input-group input:focus,
+        .calc-input-group select:focus {
+            outline: none;
+            border-color: var(--eq-gold);
+        }
+        .calc-button {
+            background: var(--eq-blue);
+            color: var(--white);
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+        .calc-button:hover {
+            background: var(--eq-gold);
+            color: var(--eq-dark);
+            transform: translateY(-2px);
+        }
+        .calc-result {
+            background: var(--white);
+            border-left: 5px solid var(--accent);
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            display: none;
+        }
+        .calc-result.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* ===== FLASHCARDS ===== */
+        .fc-stats {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 1rem 0;
+        }
+        .fc-stat {
+            padding: 0.6rem 1.2rem;
+            border-radius: 20px;
+            font-weight: 700;
+            color: #fff;
+            font-size: 0.95rem;
+        }
+        .fc-stat.good { background: #28a745; }
+        .fc-stat.bad { background: #dc3545; }
+        .fc-stat.pending { background: #6c757d; }
+        .fc-stat.total { background: var(--eq-light); }
+        .fc-progress {
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+            max-width: 720px;
+            margin: 0 auto 1.5rem;
+        }
+        .fc-progress-bar {
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, var(--eq-gold), var(--accent));
+            transition: width 0.4s;
+        }
+        .flashcard-scene {
+            perspective: 1400px;
+            max-width: 720px;
+            height: 320px;
+            margin: 0 auto 1.5rem;
+        }
+        .flashcard {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+            cursor: pointer;
+        }
+        .flashcard.flipped {
+            transform: rotateY(180deg);
+        }
+        .fc-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 16px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: auto;
+            box-shadow: 0 8px 24px var(--shadow);
+            font-size: 1.15rem;
+        }
+        .fc-front {
+            background: linear-gradient(135deg, var(--eq-blue), var(--eq-light));
+            color: #fff;
+            border: 3px solid var(--eq-gold);
+        }
+        .fc-back {
+            background: linear-gradient(135deg, #fff9e6, var(--sand));
+            color: var(--text);
+            border: 3px solid var(--eq-gold);
+            transform: rotateY(180deg);
+        }
+        .fc-label {
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            font-weight: 800;
+            opacity: 0.8;
+            margin-bottom: 1rem;
+        }
+        .fc-hint {
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            opacity: 0.7;
+            font-style: italic;
+        }
+        .fc-controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+        .fc-btn {
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 30px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #fff;
+        }
+        .fc-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+        .fc-btn.good { background: #28a745; }
+        .fc-btn.bad { background: #dc3545; }
+        .fc-btn:not(:disabled):hover { transform: translateY(-3px); }
+        .fc-link {
+            background: none;
+            border: none;
+            color: #6c757d;
+            text-decoration: underline;
+            cursor: pointer;
+            font-size: 0.85rem;
+            margin-top: 1rem;
+        }
+
+        /* ===== MAPA CONCEPTUAL ===== */
+        .map-container {
+            overflow-x: auto;
+            padding: 1rem 0;
+        }
+        .map-tree, .map-tree ul { list-style: none; }
+        .map-tree ul {
+            display: none;
+            padding-left: 1.6rem;
+            margin-top: 0.6rem;
+            border-left: 3px solid var(--eq-gold);
+        }
+        .map-tree li.open > ul {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+        .map-tree li { margin: 0.4rem 0; }
+        .map-node {
+            display: inline-block;
+            background: var(--eq-blue);
+            color: #fff;
+            padding: 0.6rem 1.1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .map-node:hover {
+            background: var(--eq-gold);
+            color: var(--eq-dark);
+            transform: translateX(4px);
+        }
+        .map-node.root { background: var(--accent); font-size: 1.15rem; }
+        .map-node.branch { background: var(--eq-light); }
+        .map-leaf {
+            display: inline-block;
+            background: var(--sand);
+            color: var(--text);
+            padding: 0.45rem 0.9rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            border: 2px solid var(--eq-gold);
+        }
+        li.has-children > .map-node::before { content: '▶ '; font-size: 0.8em; }
+        li.has-children.open > .map-node::before { content: '▼ '; font-size: 0.8em; }
+
+        /* ===== GLOSARIO ===== */
+        .glossary-term {
+            background: var(--white);
+            border: 2px solid var(--eq-gold);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 0.8rem 0;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .glossary-term:hover {
+            background: #fff9e6;
+            transform: translateX(5px);
+        }
+        .glossary-definition {
+            display: none;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--eq-gold);
+        }
+        .glossary-definition.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        /* ===== ERRORES ===== */
+        .error-card {
+            background: linear-gradient(135deg, #ffe6e6 0%, #ffb3b3 100%);
+            border-left: 5px solid #dc3545;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 12px 12px 0;
+        }
+        .error-title {
+            color: #dc3545;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .correction {
+            background: #d4edda;
+            border-left: 3px solid #28a745;
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: 0 8px 8px 0;
+        }
+
+        /* ===== QUIZ INTERACTIVO CON PISTAS ===== */
+        .quiz-container {
+            background: linear-gradient(135deg, var(--eq-blue) 0%, var(--eq-light) 100%);
+            color: var(--white);
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        .quiz-question {
+            font-size: 1.35rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            line-height: 1.45;
+        }
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+        }
+        .quiz-option {
+            background: var(--white);
+            color: var(--text);
+            border: 3px solid transparent;
+            padding: 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: 1rem;
+            text-align: left;
+        }
+        .quiz-option:hover:not(:disabled) {
+            border-color: var(--eq-gold);
+            transform: translateY(-3px);
+        }
+        .quiz-option.correct {
+            background: #4caf50;
+            color: white;
+            border-color: #2e7d32;
+        }
+        .quiz-option.incorrect {
+            background: #f44336;
+            color: white;
+            border-color: #c62828;
+            opacity: 0.85;
+        }
+        .quiz-option:disabled {
+            cursor: not-allowed;
+        }
+        .quiz-feedback {
+            margin-top: 1.5rem;
+            padding: 1.2rem;
+            border-radius: 10px;
+            display: none;
+            color: var(--eq-dark);
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+        .quiz-feedback.hint {
+            background: #fff3cd;
+            border-left: 6px solid #ffc107;
+            color: #533f03;
+        }
+        .quiz-feedback.success {
+            background: #e8f5e9;
+            border-left: 6px solid #4caf50;
+            color: #1b5e20;
+        }
+        .quiz-progress {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-bottom: 1.2rem;
+            font-size: 0.95rem;
+        }
+        .quiz-progress span {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--eq-dark);
+            color: var(--white);
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            margin-top: 3rem;
+            border-top: 5px solid var(--eq-gold);
+        }
+
+        /* ===== IMÁGENES ===== */
+        .img-container {
+            text-align: center;
+            margin: 1.8rem 0;
+        }
+        .img-container img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+        .card ul, .info-box ul, .bio-box ul, .pharma-box ul {
+            padding-left: 1.8rem;
+            margin: 0.6rem 0;
+        }
+        .card ul ul, .info-box ul ul {
+            padding-left: 2.2rem;
+            margin-top: 0.2rem;
+            margin-bottom: 0.4rem;
+            list-style-type: circle;
+        }
+        .card li, .info-box li {
+            margin-bottom: 0.55rem;
+            line-height: 1.6;
+        }
+        .img-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin: 1rem 0;
+        }
+        .img-grid figure {
+            max-width: 220px;
+            text-align: center;
+            background: var(--white);
+            padding: 0.6rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+        .img-grid figure img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+        .img-grid figcaption {
+            font-size: 0.85rem;
+            margin-top: 0.4rem;
+            font-weight: 600;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            h1 { font-size: 1.8rem; }
+            h2 { font-size: 1.5rem; }
+            h3 { font-size: 1.2rem; }
+            .logo-container { flex-direction: column; gap: 1rem; }
+            .logo-EQ { width: 80px; }
+            .container { padding: 1rem; }
+            .card { padding: 1.5rem; }
+            .nav-buttons { gap: 0.4rem; }
+            .nav-btn { padding: 0.5rem 0.85rem; font-size: 0.8rem; }
+            .quiz-options { grid-template-columns: 1fr; }
+            .tabs {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                padding-bottom: 0.5rem;
+            }
+            .tab { flex-shrink: 0; padding: 0.6rem 1rem; font-size: 0.9rem; }
+            .flashcard-scene { height: 360px; }
+            .fc-face { font-size: 1rem; padding: 1rem; }
+            .fc-controls { flex-direction: column; align-items: center; }
+            .fc-btn { width: 100%; max-width: 280px; }
+            .pdf-viewer-frame { height: 380px; }
+        }
+        @media (max-width: 480px) {
+            h1 { font-size: 1.4rem; }
+            .subtitle { font-size: 0.9rem; }
+            header { padding: 1rem; }
+            .card { padding: 1rem; }
+            .nav-btn { padding: 0.4rem 0.7rem; font-size: 0.75rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <img src="assets/img/Logo-EQ.png" alt="Logo EQ UPCH" class="logo-EQ" onerror="this.onerror=null;this.src='https://placehold.co/120x120/ffffff/0B2A3A?text=EQ+UPCH';" />
+            <div>
+                <h1>Elementos de Química</h1>
+                <p class="subtitle">Comprender la materia - Cuidar la vida</p>
+                <p class="subtitle">Universidad Peruana Cayetano Heredia · Clase 5: Compuestos Moleculares</p>
+            </div>
+        </div>
+    </header>
+
+    <nav class="nav-container">
+        <div class="nav-buttons">
+            <button class="nav-btn active" onclick="showSection('inicio',this)">🏠 Inicio</button>
+            <button class="nav-btn" onclick="showSection('conceptos',this)">📚 Conceptos</button>
+            <button class="nav-btn" onclick="showSection('mapa',this)">🗺️ Mapa</button>
+            <button class="nav-btn" onclick="showSection('flashcards',this)">🃏 Flashcards</button>
+            <button class="nav-btn" onclick="showSection('herramientas',this)">🧮 Herramientas</button>
+            <button class="nav-btn" onclick="showSection('aplicaciones',this)">🏥 Aplicaciones</button>
+            <button class="nav-btn" onclick="showSection('mnemotecnias',this)">🧠 Nemotecnias</button>
+            <button class="nav-btn" onclick="showSection('glosario',this)">📖 Glosario</button>
+            <button class="nav-btn" onclick="showSection('errores',this)">⚠️ Errores</button>
+            <button class="nav-btn" onclick="showSection('bibliografia',this)">📚 Bibliografía</button>
+            <button class="nav-btn" onclick="showSection('fuentes',this)">📂 Fuentes</button>
+            <button class="nav-btn" onclick="showSection('quiz',this)">🎯 Quiz</button>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <!-- ==================== INICIO ==================== -->
+        <section id="inicio" class="section active">
+            <div class="card">
+                <h2>🎯 Objetivos de la Clase 5</h2>
+                <div class="info-box">
+                    <ul style="font-size:1.1rem; line-height:2;">
+                        <li>✓ Escribir estructuras de Lewis para compuestos moleculares.</li>
+                        <li>✓ Determinar la geometría molecular usando la teoría RPECV.</li>
+                        <li>✓ Identificar excepciones a la regla del octeto.</li>
+                        <li>✓ Relacionar la geometría molecular con propiedades físicas y biológicas.</li>
+                        <li>✓ Aplicar estos conceptos a moléculas de interés en salud y biomoléculas.</li>
+                    </ul>
+                </div>
+                <h3>🩺 Relevancia para las Ciencias de la Salud</h3>
+                <div class="bio-box">
+                    <strong>¿Por qué son importantes los compuestos moleculares en salud?</strong><br>
+                    La estructura y geometría de las moléculas determinan su función biológica, su interacción con receptores, su solubilidad y su actividad farmacológica. Comprenderlas permite:
+                    <ul style="margin-top:0.8rem;">
+                        <li>• Entender la <strong>forma tridimensional</strong> de fármacos y su unión a dianas terapéuticas.</li>
+                        <li>• Explicar la <strong>polaridad</strong> de moléculas como el agua y su papel como solvente universal.</li>
+                        <li>• Visualizar la <strong>estructura del ADN</strong> y las proteínas, fundamentales para la vida.</li>
+                        <li>• Predecir la <strong>reactividad</strong> de compuestos en procesos metabólicos.</li>
+                    </ul>
+                </div>
+                <div class="img-container">
+                    <!-- IMAGEN: assets/img/aplicaciones-salud-molec.png -->
+                    <img src="assets/img/aplicaciones-salud-molec.png" alt="Aplicaciones de compuestos moleculares en salud" style="max-width:600px;" onerror="this.onerror=null;this.src='https://placehold.co/600x320/e3f2fd/0B2A3A?text=Aplicaciones+en+Salud';" />
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CONCEPTOS (AMPLIADO) ==================== -->
+        <section id="conceptos" class="section">
+            <div class="card">
+                <h2>📚 Conceptos Fundamentales</h2>
+                <div id="conceptos-tabs" class="tab-group">
+                    <div class="tabs">
+                        <button class="tab active" onclick="showTab('conceptos-tabs','sub-lewis',this)">📝 Estructura de Lewis</button>
+                        <button class="tab" onclick="showTab('conceptos-tabs','sub-geometria',this)">🔷 Geometría Molecular</button>
+                        <button class="tab" onclick="showTab('conceptos-tabs','sub-rpecv',this)">📐 RPECV y Ángulos</button>
+                        <button class="tab" onclick="showTab('conceptos-tabs','sub-excepciones',this)">⚠️ Excepciones al Octeto</button>
+                        <button class="tab" onclick="showTab('conceptos-tabs','sub-multiples',this)">🧪 Varios Átomos Centrales</button>
+                    </div>
+
+                    <!-- SUBPESTAÑA 1: Estructura de Lewis -->
+                    <div id="sub-lewis" class="tab-content active">
+                        <h3>Estructura de Lewis en Compuestos Moleculares</h3>
+                        <p>Es una representación gráfica que muestra los <strong>enlaces entre los átomos</strong> que forman la molécula y los <strong>pares de electrones libres</strong> (no enlazantes) que pueda tener.</p>
+
+                        <div class="bio-box">
+                            <strong>Ejemplos cotidianos en salud y ambiente:</strong>
+                            <ul>
+                                <li><strong>C₂H₅OH (Etanol):</strong> Alcohol etílico usado para la eliminación de bacterias y virus como el COVID-19.</li>
+                                <li><strong>CH₄ (Metano):</strong> Componente principal del gas natural.</li>
+                                <li><strong>CO₂ (Dióxido de carbono):</strong> Gas que eliminamos en cada exhalación y principal responsable del calentamiento global.</li>
+                            </ul>
+                        </div>
+
+                        <div class="info-box">
+                            <strong>Reglas previas y los 3 pasos para escribir una estructura de Lewis:</strong>
+                            <ul style="margin-bottom:0.8rem;">
+                                <li>• El <strong>átomo central</strong> suele ser el menos electronegativo (o el que necesite más electrones para completar su capa de valencia).</li>
+                                <li>• El <strong>H</strong> y el <strong>F</strong> nunca ocupan la posición central; siempre van en posiciones terminales.</li>
+                                <li>• En los <strong>ácidos oxácidos</strong> (como H₂SO₄ y HNO₃), el átomo de hidrógeno suele enlazarse a un átomo de oxígeno (O–H).</li>
+                            </ul>
+                            <ol style="padding-left:1.5rem;">
+                                <li><strong>Paso 1 - Estructura fundamental (base):</strong> Coloca el átomo central y dispón a su alrededor los demás átomos de la manera más simétrica posible.</li>
+                                <li><strong>Paso 2 - Calcular el número de enlaces:</strong> Usa la fórmula:
+                                    <pre style="background:#fff;padding:0.6rem;border-radius:8px;margin:0.4rem 0;border:1px solid #90caf9;font-weight:bold;"># enlaces = (e⁻ octeto - e⁻ valencia) / 2</pre>
+                                    <em>(Recuerda: H necesita 2 e⁻, los demás 8 e⁻ para e⁻ octeto.)</em>
+                                </li>
+                                <li><strong>Paso 3 - Dibujar y completar e⁻ de valencia:</strong> Coloca los enlaces calculados (cada par compartido es un guion) y completa los pares libres. <strong>IMPORTANTE: Deben estar graficados todos los e⁻ de valencia; ni más, ni menos.</strong></li>
+                            </ol>
+                        </div>
+
+                        <h3>Ejemplos resueltos paso a paso</h3>
+                        <div class="examples-grid">
+                            <div class="example-card">
+                                <h4>Ejemplo 1: PBr₃</h4>
+                                <p><strong>1. Base:</strong> P al centro, 3 Br alrededor.</p>
+                                <p><strong>2. Cálculo:</strong><br>
+                                    e⁻ octeto = 1(8) + 3(8) = 32<br>
+                                    e⁻ valencia = 1(5) + 3(7) = 26<br>
+                                    <strong># enlaces = (32 - 26) / 2 = 3 enlaces simples</strong></p>
+                                <p><strong>3. Estructura:</strong> P unido a 3 Br por enlaces simples. El P queda con <strong>1 par libre</strong> y cada Br con 3 pares libres.</p>
+                            </div>
+                            <div class="example-card">
+                                <h4>Ejemplo 2: COCl₂ (Fosgeno)</h4>
+                                <p><strong>1. Base:</strong> C al centro, O y 2 Cl alrededor.</p>
+                                <p><strong>2. Cálculo:</strong><br>
+                                    e⁻ octeto = 1(8) + 1(8) + 2(8) = 32<br>
+                                    e⁻ valencia = 1(4) + 1(6) + 2(7) = 24<br>
+                                    <strong># enlaces = (32 - 24) / 2 = 4 enlaces</strong> (1 doble C=O y 2 simples C–Cl)</p>
+                                <p><strong>3. Estructura:</strong> C con 0 pares libres; O con 2 pares libres; cada Cl con 3 pares libres.</p>
+                            </div>
+                            <div class="example-card">
+                                <h4>Ejemplo 3: HNO₃ (Ácido nítrico)</h4>
+                                <p><strong>1. Base:</strong> N al centro rodeado por 3 O; el H se enlaza a uno de los O (H–O–N).</p>
+                                <p><strong>2. Cálculo:</strong><br>
+                                    e⁻ octeto = 1(2) + 1(8) + 3(8) = 34<br>
+                                    e⁻ valencia = 1(1) + 1(5) + 3(6) = 24<br>
+                                    <strong># enlaces = (34 - 24) / 2 = 5 enlaces</strong></p>
+                                <p><strong>3. Estructura:</strong> N con 1 enlace doble (=O), 1 simple (–O–H) y 1 simple (–O). N con 0 pares libres.</p>
+                            </div>
+                        </div>
+
+                        <div class="img-container">
+                            <!-- IMAGEN: assets/img/lewis-pasos-ejemplos.png -->
+                            <img src="assets/img/lewis-pasos-ejemplos.png" alt="Ejemplos paso a paso de Lewis: PBr3, COCl2, HNO3" style="max-width:580px;" onerror="this.onerror=null;this.src='https://placehold.co/580x280/fff9e6/0B2A3A?text=Lewis+PBr3+COCl2+HNO3';" />
+                        </div>
+                    </div>
+
+                    <!-- SUBPESTAÑA 2: Geometría Molecular -->
+                    <div id="sub-geometria" class="tab-content">
+                        <h3>Geometría Molecular y Propiedades Físicas</h3>
+                        <p>Es la <strong>disposición tridimensional</strong> de los átomos que conforman una molécula. Es la vista real de la molécula en el espacio y se relaciona directamente con propiedades físicas como el <strong>punto de ebullición, la densidad y la solubilidad</strong>.</p>
+                        <div class="bio-box">
+                            <strong>Ejemplo en biología:</strong> El <strong>ADN</strong> posee una estructura tridimensional compleja en doble hélice; en gran medida su forma está determinada por la geometría molecular de cada átomo que compone esta macromolécula.
+                        </div>
+                        <div class="tip-box">
+                            <strong>🎈 Analogía de los globos:</strong> Si atamos globos por sus extremos, adoptarán naturalmente su acomodo de más baja energía y mínima repulsión:
+                            <ul>
+                                <li><strong>2 globos:</strong> acomodo lineal (180°).</li>
+                                <li><strong>3 globos:</strong> acomodo trigonal plano (120°).</li>
+                                <li><strong>4 globos:</strong> acomodo tetraédrico (109.5°).</li>
+                            </ul>
+                        </div>
+
+                        <h3>Tabla Completa RPECV</h3>
+                        <div class="table-responsive">
+                            <table>
+                                <tr>
+                                    <th>PE (enlazantes)</th>
+                                    <th>PL (libres)</th>
+                                    <th>Geometría Molecular</th>
+                                    <th>Ángulo aproximado</th>
+                                    <th>Ejemplo</th>
+                                    <th>Nota</th>
+                                </tr>
+                                <tr><td>2</td><td>0</td><td>Lineal</td><td>180°</td><td>CO₂</td><td>Simétrica</td></tr>
+                                <tr><td>3</td><td>0</td><td>Trigonal plana</td><td>120°</td><td>HCHO / BF₃</td><td>Plana</td></tr>
+                                <tr><td>2</td><td>1</td><td>Angular (variante trigonal)</td><td>&lt; 120°</td><td>SO₂</td><td>1 PL en lugar de un átomo</td></tr>
+                                <tr><td>4</td><td>0</td><td>Tetraédrica</td><td>109.5°</td><td>CH₄</td><td>Base tetraédrica</td></tr>
+                                <tr><td>3</td><td>1</td><td>Piramidal trigonal</td><td>107.8°</td><td>NH₃</td><td>Variante de tetraédrica</td></tr>
+                                <tr><td>2</td><td>2</td><td>Angular (variante tetraédrica)</td><td>104.5°</td><td>H₂O</td><td>Variante de tetraédrica</td></tr>
+                            </table>
+                        </div>
+
+                        <div class="img-container">
+                            <!-- IMAGEN: assets/img/geometrias-moleculares.png -->
+                            <img src="assets/img/geometrias-moleculares.png" alt="Geometrías moleculares RPECV" style="max-width:560px;" onerror="this.onerror=null;this.src='https://placehold.co/560x280/e3f2fd/0B2A3A?text=Geometrias+Moleculares';" />
+                        </div>
+                        <div class="img-container">
+                            <!-- IMAGEN: assets/img/variante-angular-so2.png -->
+                            <img src="assets/img/variante-angular-so2.png" alt="Variante angular del SO2" style="max-width:460px;" onerror="this.onerror=null;this.src='https://placehold.co/460x240/fff3cd/0B2A3A?text=Variante+Angular+SO2';" />
+                        </div>
+                    </div>
+
+                    <!-- SUBPESTAÑA 3: RPECV y Ángulos -->
+                    <div id="sub-rpecv" class="tab-content">
+                        <h3>Teoría RPECV y Compresión de Ángulos</h3>
+                        <p>La <strong>Teoría de Repulsión de Pares de Electrones de Valencia (RPECV)</strong> explica que los electrones tienden a repelerse entre sí al tener igual carga, adoptando la geometría de mínima repulsión electrónica referida siempre al <strong>átomo central</strong>.</p>
+
+                        <div class="info-box">
+                            <strong>Jerarquía de repulsión electrónica:</strong>
+                            <p style="font-size:1.2rem; text-align:center; font-weight:bold; color:var(--accent); margin:0.8rem 0;">
+                                PL – PL &nbsp;&gt;&nbsp; PL – PE &nbsp;&gt;&nbsp; PE – PE
+                            </p>
+                            <ul>
+                                <li><strong>CH₄ (0 PL, 4 PE):</strong> Solo hay repulsión PE–PE → ángulo exacto de <strong>109.5°</strong> (tetraédrica).</li>
+                                <li><strong>NH₃ (1 PL, 3 PE):</strong> El par libre empuja a los enlaces → ángulo comprimido a <strong>107.8°</strong> (piramidal trigonal).</li>
+                                <li><strong>H₂O (2 PL, 2 PE):</strong> Máxima repulsión PL–PL → ángulo comprimido a <strong>104.5°</strong> (angular).</li>
+                            </ul>
+                        </div>
+
+                        <div class="tip-box">
+                            <strong>Regla de enlaces múltiples:</strong> Para la TRPECV, los <strong>enlaces dobles o triples</strong> se consideran como si fueran <strong>1 solo par enlazante (PE)</strong>. Por ejemplo, en el etino (<strong>C₂H₂</strong>, H–C≡C–H), cada carbono tiene 2 PE y 0 PL → geometría lineal (<strong>180°</strong>).
+                        </div>
+
+                        <div class="img-container">
+                            <!-- IMAGEN: assets/img/rpecv-ejemplos.png -->
+                            <img src="assets/img/rpecv-ejemplos.png" alt="Repulsiones RPECV" style="max-width:540px;" onerror="this.onerror=null;this.src='https://placehold.co/540x260/d1ecf1/0B2A3A?text=Repulsiones+RPECV';" />
+                        </div>
+
+                        <div style="text-align:center; margin-top:1.5rem;">
+                            <a class="action-btn" href="https://phet.colorado.edu/sims/html/molecule-shapes/latest/molecule-shapes_es.html" target="_blank" rel="noopener noreferrer">🧪 Abrir Simulador Interactivo PhET (Formas de una Molécula)</a>
+                        </div>
+                    </div>
+
+                    <!-- SUBPESTAÑA 4: Excepciones al Octeto -->
+                    <div id="sub-excepciones" class="tab-content">
+                        <h3>Excepciones a la Regla del Octeto</h3>
+                        <p>Existen 3 casos principales donde los átomos no cumplen estrictamente con tener 8 electrones en su capa de valencia:</p>
+                        <div class="examples-grid">
+                            <div class="example-card">
+                                <h4>1. Número impar de e⁻</h4>
+                                <p>Moléculas con un total impar de electrones de valencia (radicales libres).</p>
+                                <ul>
+                                    <li><strong>NO</strong> (11 e⁻)</li>
+                                    <li><strong>NO₂</strong> (17 e⁻ de valencia; en el cálculo con 21 e⁻ muestra la asimetría impar)</li>
+                                    <li><strong>ClO₂</strong> (19 e⁻)</li>
+                                </ul>
+                            </div>
+                            <div class="example-card">
+                                <h4>2. Octeto incompleto</h4>
+                                <p>Átomos estables con <strong>menos de 8 e⁻</strong> a su alrededor (frecuente en Be, B y Al).</p>
+                                <ul>
+                                    <li><strong>BeCl₂</strong> (4 e⁻ en el Be)</li>
+                                    <li><strong>BF₃</strong> (6 e⁻ en el B)</li>
+                                    <li><strong>AlH₃</strong> (6 e⁻ en el Al)</li>
+                                </ul>
+                            </div>
+                            <div class="example-card">
+                                <h4>3. Octeto expandido</h4>
+                                <p>Elementos no metálicos del <strong>3er periodo en adelante</strong> (P, S, Cl, Se, Br, I) que tienen <strong>orbitales d</strong> disponibles para alojar más de 8 e⁻.</p>
+                                <ul>
+                                    <li><strong>PCl₅</strong> (10 e⁻ en el P)</li>
+                                    <li><strong>SF₆</strong> (12 e⁻ en el S)</li>
+                                    <li><strong>ClF₃</strong> (10 e⁻ en el Cl)</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="img-container">
+                            <!-- IMAGEN: assets/img/excepciones-octeto.png -->
+                            <img src="assets/img/excepciones-octeto.png" alt="Excepciones a la regla del octeto" style="max-width:540px;" onerror="this.onerror=null;this.src='https://placehold.co/540x260/f8d7da/0B2A3A?text=Excepciones+al+Octeto';" />
+                        </div>
+                    </div>
+
+                    <!-- SUBPESTAÑA 5: Moléculas con varios átomos centrales -->
+                    <div id="sub-multiples" class="tab-content">
+                        <h3>Moléculas con Varios Átomos Centrales</h3>
+                        <p>En moléculas orgánicas y biomoléculas se analiza la geometría alrededor de <strong>cada átomo interior por separado</strong> aplicando RPECV.</p>
+
+                        <h3>Caso resuelto: Ácido acético (CH₃COOH)</h3>
+                        <div class="table-responsive">
+                            <table>
+                                <tr>
+                                    <th>Átomo interior</th>
+                                    <th>PE</th>
+                                    <th>PL</th>
+                                    <th>Geometría Molecular</th>
+                                    <th>Ángulo aproximado</th>
+                                </tr>
+                                <tr><td><strong>C₁</strong> (grupo –CH₃)</td><td>4</td><td>0</td><td>Tetraédrica</td><td>109.5°</td></tr>
+                                <tr><td><strong>C₂</strong> (grupo –C=O)</td><td>3</td><td>0</td><td>Trigonal plana</td><td>120°</td></tr>
+                                <tr><td><strong>O</strong> (grupo –OH)</td><td>2</td><td>2</td><td>Angular</td><td>104.5°</td></tr>
+                            </table>
+                        </div>
+                        <div class="img-container">
+                            <!-- IMAGEN: assets/img/acido-acetico-3d.png -->
+                            <img src="assets/img/acido-acetico-3d.png" alt="Geometría 3D del ácido acético CH3COOH" style="max-width:520px;" onerror="this.onerror=null;this.src='https://placehold.co/520x260/e8f5e9/0B2A3A?text=Acido+Acetico+3D';" />
+                        </div>
+
+                        <h3>Casos aplicados a la salud</h3>
+                        <div class="bio-box">
+                            <strong>1. Cisteína (aminoácido con azufre):</strong> Presente en proteínas y en el moco protector del tracto gastrointestinal, y necesaria para producir taurina (digestión de grasas).
+                            <ul>
+                                <li>Átomo de <strong>S</strong> (–SH): 2 PE, 2 PL → <strong>Angular</strong>.</li>
+                                <li>Átomo de <strong>C</strong> central (unido a –NH₂, –COOH, –CH₂SH, –H): 4 PE, 0 PL → <strong>Tetraédrica</strong>.</li>
+                                <li>Átomo de <strong>C</strong> del carboxilo (–C=O): 3 PE, 0 PL → <strong>Trigonal plana</strong>.</li>
+                                <li>Átomo de <strong>N</strong> (–NH₂): 3 PE, 1 PL → <strong>Piramidal trigonal</strong>.</li>
+                            </ul>
+                        </div>
+                        <div class="info-box">
+                            <strong>2. Alcohol vinílico (H–O–CH=CH₂):</strong> Precursor del alcohol polivinílico usado en gotas humectantes oculares.
+                            <ul>
+                                <li>Átomo de <strong>O</strong>: 2 PE, 2 PL → <strong>Angular</strong> (~104.5°).</li>
+                                <li>Ambos átomos de <strong>C</strong> (unidos por doble enlace): 3 PE, 0 PL → <strong>Trigonal plana</strong> (~120°).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== MAPA CONCEPTUAL ==================== -->
+        <section id="mapa" class="section">
+            <div class="card">
+                <h2>🗺️ Mapa Conceptual Interactivo</h2>
+                <p style="margin-bottom:1rem;">Haz <strong>clic</strong> en cada nodo para desplegar u ocultar sus ramas.</p>
+                <div class="map-container">
+                    <ul class="map-tree">
+                        <li class="has-children open">
+                            <div class="map-node root" onclick="toggleMap(this)">📦 Compuestos Moleculares</div>
+                            <ul>
+                                <li class="has-children">
+                                    <div class="map-node branch" onclick="toggleMap(this)">📝 Estructura de Lewis</div>
+                                    <ul>
+                                        <li><span class="map-leaf">Átomo central (menos EN; nunca H ni F)</span></li>
+                                        <li><span class="map-leaf">Oxácidos: H unido al O (H₂SO₄, HNO₃)</span></li>
+                                        <li><span class="map-leaf"># enlaces = (e⁻ octeto - e⁻ valencia) / 2</span></li>
+                                        <li><span class="map-leaf">Ejemplos: PBr₃, COCl₂, HNO₃</span></li>
+                                    </ul>
+                                </li>
+                                <li class="has-children">
+                                    <div class="map-node branch" onclick="toggleMap(this)">🔷 Geometría Molecular (RPECV)</div>
+                                    <ul>
+                                        <li><span class="map-leaf">Lineal (2 PE, 0 PL, 180°)</span></li>
+                                        <li><span class="map-leaf">Trigonal plana (3 PE, 0 PL, 120°)</span></li>
+                                        <li><span class="map-leaf">Angular trigonal (2 PE, 1 PL, &lt;120°, SO₂)</span></li>
+                                        <li><span class="map-leaf">Tetraédrica (4 PE, 0 PL, 109.5°)</span></li>
+                                        <li><span class="map-leaf">Piramidal trigonal (3 PE, 1 PL, 107.8°)</span></li>
+                                        <li><span class="map-leaf">Angular tetraédrica (2 PE, 2 PL, 104.5°)</span></li>
+                                    </ul>
+                                </li>
+                                <li class="has-children">
+                                    <div class="map-node branch" onclick="toggleMap(this)">⚠️ Excepciones al Octeto</div>
+                                    <ul>
+                                        <li><span class="map-leaf">Impar: ClO₂, NO, NO₂</span></li>
+                                        <li><span class="map-leaf">Incompleto: BeCl₂, BF₃, AlH₃</span></li>
+                                        <li><span class="map-leaf">Expandido (3er periodo+): PCl₅, SF₆, ClF₃</span></li>
+                                    </ul>
+                                </li>
+                                <li class="has-children">
+                                    <div class="map-node branch" onclick="toggleMap(this)">🏥 Aplicaciones en Salud</div>
+                                    <ul>
+                                        <li><span class="map-leaf">Fármacos (penicilina, ibuprofeno, ciprofloxacino)</span></li>
+                                        <li><span class="map-leaf">Biomoléculas (ADN, glicina, cisteína, melatonina)</span></li>
+                                        <li><span class="map-leaf">Solventes y gases (agua, etanol, CO₂, NO, O₂)</span></li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== FLASHCARDS ==================== -->
+        <section id="flashcards" class="section">
+            <div class="card">
+                <h2>🃏 Flashcards de Estudio</h2>
+                <p>Haz <strong>clic</strong> en la tarjeta para voltearla y ver la respuesta. Luego califícate con honestidad.</p>
+
+                <div class="fc-stats">
+                    <span class="fc-stat good">✅ Buenas: <span id="fc-good">0</span></span>
+                    <span class="fc-stat bad">❌ Malas: <span id="fc-bad">0</span></span>
+                    <span class="fc-stat pending">⏳ Pendientes: <span id="fc-left">0</span></span>
+                    <span class="fc-stat total">📈 Historial: <span id="fc-hist">0 ✓ / 0 ✗</span></span>
+                </div>
+                <div class="fc-progress"><div class="fc-progress-bar" id="fc-bar"></div></div>
+
+                <div class="flashcard-scene" id="fc-scene">
+                    <div class="flashcard" id="fc-card" onclick="flipCard()">
+                        <div class="fc-face fc-front">
+                            <div class="fc-label">PREGUNTA</div>
+                            <div id="fc-question"></div>
+                            <span class="fc-hint">Clic para voltear ✨</span>
+                        </div>
+                        <div class="fc-face fc-back">
+                            <div class="fc-label">RESPUESTA</div>
+                            <div id="fc-answer"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fc-controls" id="fc-controls">
+                    <button class="fc-btn good" id="btn-fc-good" onclick="gradeCard(true)" disabled>✅ La sabía</button>
+                    <button class="fc-btn bad" id="btn-fc-bad" onclick="gradeCard(false)" disabled>❌ No la sabía</button>
+                </div>
+
+                <div id="fc-summary" class="calc-result" style="max-width:720px;margin:1rem auto;"></div>
+                <div style="text-align:center;">
+                    <button class="calc-button" onclick="resetFlashcards()">🔄 Reiniciar Flashcards</button><br>
+                    <button class="fc-link" onclick="borrarHistorial()">Borrar historial acumulado</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== HERRAMIENTAS ==================== -->
+        <section id="herramientas" class="section">
+            <div class="card">
+                <h2>🧮 Herramientas Interactivas</h2>
+                <div id="herramientas-tabs" class="tab-group">
+                    <div class="tabs">
+                        <button class="tab active" onclick="showTab('herramientas-tabs','calc-electronegatividad',this)">⚡ Diferencia de EN</button>
+                        <button class="tab" onclick="showTab('herramientas-tabs','calc-geometria',this)">📐 Predicción de Geometría</button>
+                    </div>
+
+                    <div id="calc-electronegatividad" class="tab-content active">
+                        <div class="calculator">
+                            <div class="calc-title">⚡ Diferencia de Electronegatividad</div>
+                            <p>Selecciona dos elementos para calcular la ΔEN y determinar el tipo de enlace.</p>
+                            <div class="calc-input-group">
+                                <label>Elemento 1:</label>
+                                <select id="en-elem1">
+                                    <option value="H">H (2.20)</option><option value="C">C (2.55)</option>
+                                    <option value="N">N (3.04)</option><option value="O">O (3.44)</option>
+                                    <option value="F">F (3.98)</option><option value="Na">Na (0.93)</option>
+                                    <option value="Mg">Mg (1.31)</option><option value="Al">Al (1.61)</option>
+                                    <option value="Si">Si (1.90)</option><option value="P">P (2.19)</option>
+                                    <option value="S">S (2.58)</option><option value="Cl">Cl (3.16)</option>
+                                    <option value="K">K (0.82)</option><option value="Ca">Ca (1.00)</option>
+                                    <option value="Br">Br (2.96)</option><option value="I">I (2.66)</option>
+                                </select>
+                            </div>
+                            <div class="calc-input-group">
+                                <label>Elemento 2:</label>
+                                <select id="en-elem2">
+                                    <option value="H">H (2.20)</option><option value="C">C (2.55)</option>
+                                    <option value="N">N (3.04)</option><option value="O" selected>O (3.44)</option>
+                                    <option value="F">F (3.98)</option><option value="Na">Na (0.93)</option>
+                                    <option value="Mg">Mg (1.31)</option><option value="Al">Al (1.61)</option>
+                                    <option value="Si">Si (1.90)</option><option value="P">P (2.19)</option>
+                                    <option value="S">S (2.58)</option><option value="Cl">Cl (3.16)</option>
+                                    <option value="K">K (0.82)</option><option value="Ca">Ca (1.00)</option>
+                                    <option value="Br">Br (2.96)</option><option value="I">I (2.66)</option>
+                                </select>
+                            </div>
+                            <button class="calc-button" onclick="calcularDeltaEN()">Calcular ΔEN</button>
+                            <div id="resultado-deltaEN" class="calc-result"></div>
+                        </div>
+                    </div>
+
+                    <div id="calc-geometria" class="tab-content">
+                        <div class="calculator">
+                            <div class="calc-title">📐 Predicción de Geometría Molecular</div>
+                            <p>Selecciona el número de pares enlazantes (PE) y pares libres (PL) alrededor del átomo central.</p>
+                            <div class="calc-input-group">
+                                <label>Pares enlazantes (PE):</label>
+                                <select id="geom-pe">
+                                    <option value="2">2</option>
+                                    <option value="3" selected>3</option>
+                                    <option value="4">4</option>
+                                </select>
+                            </div>
+                            <div class="calc-input-group">
+                                <label>Pares libres (PL):</label>
+                                <select id="geom-pl">
+                                    <option value="0" selected>0</option>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                </select>
+                            </div>
+                            <button class="calc-button" onclick="predecirGeometria()">Predecir geometría</button>
+                            <div id="resultado-geometria" class="calc-result"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== APLICACIONES ==================== -->
+        <section id="aplicaciones" class="section">
+            <div class="card">
+                <h2>🏥 Aplicaciones en Ciencias de la Salud</h2>
+                <p>La <strong>geometría molecular</strong> determina cómo las moléculas interactúan con receptores, enzimas y membranas, influyendo en su actividad biológica y terapéutica.</p>
+
+                <div class="img-grid">
+                    <figure>
+                        <img src="assets/img/farmacos-geometria.png" alt="Geometría de fármacos" onerror="this.onerror=null;this.src='https://placehold.co/220x160/f8d7da/0B2A3A?text=Farmacos';" />
+                        <figcaption>Forma 3D de fármacos y su actividad</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="assets/img/neurotransmisores.png" alt="Neurotransmisores" onerror="this.onerror=null;this.src='https://placehold.co/220x160/d1ecf1/0B2A3A?text=Neurotransmisores';" />
+                        <figcaption>Neurotransmisores y su forma molecular</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="assets/img/glucosa-reconocimiento.png" alt="Glucosa y receptor" onerror="this.onerror=null;this.src='https://placehold.co/220x160/e8f5e9/0B2A3A?text=Glucosa';" />
+                        <figcaption>Reconocimiento molecular: glucosa</figcaption>
+                    </figure>
+                </div>
+
+                <h3>💊 Fármacos y su geometría</h3>
+                <div class="bio-box">
+                    <ul>
+                        <li><strong>Penicilina:</strong> su geometría (anillo beta-lactámico) es clave para inhibir la síntesis de la pared bacteriana.</li>
+                        <li><strong>Ibuprofeno:</strong> la disposición espacial de sus grupos determina su capacidad para unirse a la ciclooxigenasa.</li>
+                        <li><strong>Talidomida:</strong> dos enantiómeros (geometrías especulares) con efectos muy distintos: uno sedante y el otro teratogénico.</li>
+                        <li><strong>Morfina:</strong> su geometría rígida le permite encajar en los receptores opioides.</li>
+                    </ul>
+                </div>
+
+                <h3>🧬 Biomoléculas con geometrías definidas</h3>
+                <div class="pharma-box">
+                    <ul>
+                        <li><strong>Glucosa:</strong> su forma cíclica (piranosa) presenta geometrías tetraédricas en los carbonos, esenciales para su reconocimiento por transportadores (GLUT).</li>
+                        <li><strong>Colesterol:</strong> su estructura rígida y planar influye en la fluidez de las membranas celulares.</li>
+                        <li><strong>ADN:</strong> la doble hélice depende de los ángulos de enlace de los azúcares, fosfatos y puentes de hidrógeno.</li>
+                        <li><strong>Hemoglobina:</strong> la geometría del grupo hemo permite la unión reversible del oxígeno.</li>
+                    </ul>
+                </div>
+
+                <h3>🧪 Gases y moléculas pequeñas en el cuerpo</h3>
+                <div class="info-box">
+                    <ul>
+                        <li><strong>CO₂ (lineal):</strong> difunde fácilmente a través de membranas y se transporta en sangre como bicarbonato.</li>
+                        <li><strong>NO (radical libre):</strong> potente vasodilatador producido por el endotelio.</li>
+                        <li><strong>Agua (angular):</strong> base de su papel como solvente universal y regulador térmico.</li>
+                        <li><strong>O₂ (lineal, apolar):</strong> se une al hierro del grupo hemo para el transporte respiratorio.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== MNEMOTECNIAS ==================== -->
+        <section id="mnemotecnias" class="section">
+            <div class="card">
+                <h2>🧠 Nemotecnias y Reglas Mnemotécnicas</h2>
+                <div class="mnemonic-card" style="background:linear-gradient(135deg,#f0f8ff 0%,#d4edda 100%);border:3px solid var(--eq-gold);border-radius:12px;padding:1.5rem;margin:1rem 0;">
+                    <div style="color:var(--eq-blue);font-weight:700;font-size:1.2rem;">📝 "Lewis: central el menos EN, H y F nunca al centro"</div>
+                    <p style="font-style:italic;line-height:2;">Para escribir estructuras de Lewis, recuerda que el <strong>átomo menos electronegativo</strong> va en el centro, excepto H y F que siempre van en los extremos.</p>
+                </div>
+                <div class="mnemonic-card" style="background:linear-gradient(135deg,#fff5f5 0%,#ffe0e0 100%);border:3px solid var(--accent);border-radius:12px;padding:1.5rem;margin:1rem 0;">
+                    <div style="color:var(--accent);font-weight:700;font-size:1.2rem;">🔢 "Octeto: 8 es la meta, 2 para el H está bien"</div>
+                    <div class="tip-box">La regla del octeto: los átomos buscan 8 electrones en su capa de valencia, excepto H que solo necesita 2 (dúo).</div>
+                </div>
+                <div class="mnemonic-card" style="background:linear-gradient(135deg,#fff5f5 0%,#ffe0e0 100%);border:3px solid var(--accent);border-radius:12px;padding:1.5rem;margin:1rem 0;">
+                    <div style="color:var(--accent);font-weight:700;font-size:1.2rem;">📐 "RPECV: los pares libres aprietan más"</div>
+                    <p>Los <strong>pares libres</strong> ejercen mayor repulsión que los enlazantes, por eso comprimen los ángulos de enlace (ej. agua 104.5° vs. tetraédrica 109.5°).</p>
+                </div>
+                <div class="mnemonic-card" style="background:linear-gradient(135deg,#fff5f5 0%,#ffe0e0 100%);border:3px solid var(--accent);border-radius:12px;padding:1.5rem;margin:1rem 0;">
+                    <div style="color:var(--accent);font-weight:700;font-size:1.2rem;">⚠️ "Excepciones: impar, incompleto, expandido"</div>
+                    <div class="info-box">
+                        <ul>
+                            <li><strong>Impar:</strong> radicales (NO, NO₂, ClO₂).</li>
+                            <li><strong>Incompleto:</strong> Be, B, Al (menos de 8).</li>
+                            <li><strong>Expandido:</strong> tercer período en adelante (P, S, Cl, Se, Br, I).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== GLOSARIO ==================== -->
+        <section id="glosario" class="section">
+            <div class="card">
+                <h2>📖 Glosario Interactivo</h2>
+                <p style="margin-bottom:1.5rem;">Haz clic en cada término para ver su definición:</p>
+                <div class="glossary-term" onclick="toggleDefinition(this)"><strong>Estructura de Lewis</strong><div class="glossary-definition">Representación de los enlaces y pares de electrones libres en una molécula usando símbolos y puntos.</div></div>
+                <div class="glossary-term" onclick="toggleDefinition(this)"><strong>Electrones de valencia</strong><div class="glossary-definition">Electrones en el último nivel energético que participan en los enlaces químicos.</div></div>
+                <div class="glossary-term" onclick="toggleDefinition(this)"><strong>Regla del octeto</strong><div class="glossary-definition">Tendencia de los átomos a tener 8 electrones en su capa de valencia para alcanzar estabilidad.</div></div>
+                <div class="glossary-term" onclick="toggleDefinition(this)"><strong>Geometría molecular</strong><div class="glossary-definition">Disposición tridimensional de los átomos en una molécula, determinada por la repulsión de pares electrónicos.</div></div>
+                <div class="glossary-term" onclick="toggleDefinition(this)"><strong>Teoría RPECV</strong><div class="glossary-definition">Teoría de Repulsión de Pares de Electrones de Valencia, usada para predecir la geometría molecular.</div></div>
+                <div class="glossary-term" onclick="toggleDefinition(this)"><strong>Par enlazante (PE)</strong><div class="glossary-definition">Par de electrones compartido en un enlace covalente. En RPECV los enlaces dobles y triples cuentan como 1 PE.</div></div>
+                <div class="glossary-term" onclick="toggleDefinition(this)"><strong>Par libre (PL)</strong><div class="glossary-definition">Par de electrones no compartidos que no participan en enlaces y generan mayor repulsión.</div></div>
+                <div class="glossary-term" onclick="toggleDefinition(this)"><strong>Octeto expandido</strong><div class="glossary-definition">Situación en la que un átomo (3er período en adelante) tiene más de 8 electrones a su alrededor usando orbitales d.</div></div>
+                <div class="glossary-term" onclick="toggleDefinition(this)"><strong>Electronegatividad</strong><div class="glossary-definition">Capacidad de un átomo para atraer electrones en un enlace químico.</div></div>
+                <div class="glossary-term" onclick="toggleDefinition(this)"><strong>Enlace covalente polar</strong><div class="glossary-definition">Enlace donde los electrones se comparten de forma desigual, generando dipolos.</div></div>
+            </div>
+        </section>
+
+        <!-- ==================== ERRORES ==================== -->
+        <section id="errores" class="section">
+            <div class="card">
+                <h2>⚠️ Errores Comunes de Estudiantes</h2>
+                <div class="error-card">
+                    <div class="error-title">❌ Error 1: Colocar H o F como átomo central</div>
+                    <p><strong>Error:</strong> Escribir estructuras de Lewis con hidrógeno o flúor en el centro.</p>
+                    <div class="correction"><strong>✓ Corrección:</strong> H y F siempre ocupan posiciones terminales (nunca centrales). El átomo central suele ser el menos electronegativo.</div>
+                </div>
+                <div class="error-card">
+                    <div class="error-title">❌ Error 2: Olvidar los pares libres</div>
+                    <p><strong>Error:</strong> Dibujar solo los enlaces y no colocar los pares de electrones no enlazantes.</p>
+                    <div class="correction"><strong>✓ Corrección:</strong> Todos los electrones de valencia deben estar representados, ya sea como enlaces o como pares libres.</div>
+                </div>
+                <div class="error-card">
+                    <div class="error-title">❌ Error 3: Aplicar el octeto a todos los átomos sin excepciones</div>
+                    <p><strong>Error:</strong> Forzar el octeto en moléculas como NO, BF₃ o AlH₃.</p>
+                    <div class="correction"><strong>✓ Corrección:</strong> Reconocer excepciones: número impar de electrones, octeto incompleto (Be, B, Al) y octeto expandido (P, S, Cl).</div>
+                </div>
+                <div class="error-card">
+                    <div class="error-title">❌ Error 4: Confundir geometría con estructura de Lewis</div>
+                    <p><strong>Error:</strong> Pensar que la estructura de Lewis ya muestra la forma tridimensional.</p>
+                    <div class="correction"><strong>✓ Corrección:</strong> La estructura de Lewis es plana; la geometría molecular es tridimensional y se determina con RPECV.</div>
+                </div>
+                <div class="error-card">
+                    <div class="error-title">❌ Error 5: No considerar los pares libres al predecir geometría</div>
+                    <p><strong>Error:</strong> Asumir que la geometría solo depende del número de enlaces.</p>
+                    <div class="correction"><strong>✓ Corrección:</strong> Los pares libres también repelen y comprimen los ángulos (ej. agua es angular 104.5°, no tetraédrica).</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== BIBLIOGRAFÍA ==================== -->
+        <section id="bibliografia" class="section">
+            <div class="card">
+                <h2>📚 Bibliografía Universitaria</h2>
+                <h3>Libros de Química General</h3>
+                <div class="info-box">
+                    <strong>1. Chang, R., &amp; Goldsby, K. A. (2017).</strong> <em>Química</em> (12ª ed.). McGraw-Hill.<br>
+                    • <strong>Capítulo 9:</strong> Enlace químico I: conceptos básicos (estructuras de Lewis, geometría).<br>
+                    • <strong>Capítulo 10:</strong> Enlace químico II: geometría molecular y orbitales híbridos.
+                </div>
+                <div class="info-box">
+                    <strong>2. Brown, T. L., LeMay, H. E., Bursten, B. E., &amp; Murphy, C. J. (2018).</strong> <em>Química: La Ciencia Central</em> (13ª ed.). Pearson.<br>
+                    • <strong>Capítulo 8:</strong> Conceptos básicos del enlace químico.<br>
+                    • <strong>Capítulo 9:</strong> Teoría del enlace de valencia y orbitales moleculares.
+                </div>
+                <div class="info-box">
+                    <strong>3. Petrucci, R. H., Herring, F. G., Madura, J. D., &amp; Bissonnette, C. (2017).</strong> <em>Química General: Principios y Aplicaciones Modernas</em> (11ª ed.). Pearson.<br>
+                    • <strong>Capítulo 10:</strong> Enlace químico I: conceptos fundamentales.<br>
+                    • <strong>Capítulo 11:</strong> Enlace químico II: geometría molecular y polaridad.
+                </div>
+                <h3>Recursos en Línea</h3>
+                <div class="bio-box">
+                    <strong>Tabla de electronegatividades (Pauling):</strong> <a href="https://www.ptable.com" target="_blank" rel="noopener noreferrer" style="color:var(--eq-blue);">https://www.ptable.com</a><br>
+                    <strong>Simulador de geometría molecular (PhET):</strong> <a href="https://phet.colorado.edu/sims/html/molecule-shapes/latest/molecule-shapes_es.html" target="_blank" rel="noopener noreferrer" style="color:var(--eq-blue);">PhET - Formas moleculares</a><br>
+                    <strong>Khan Academy - Enlaces químicos:</strong> <a href="https://es.khanacademy.org/science/chemistry/chemical-bonds" target="_blank" rel="noopener noreferrer" style="color:var(--eq-blue);">https://es.khanacademy.org</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== NUEVA PESTAÑA: FUENTES ==================== -->
+        <section id="fuentes" class="section">
+            <div class="card">
+                <h2>📂 Fuentes y Recursos de la Clase 5</h2>
+                <p>Aquí encontrarás los documentos PDF oficiales de la clase y del taller, además de videos, simuladores y audio de apoyo alojados en la estructura de carpetas de GitHub.</p>
+
+                <h3>📄 Clase 5: Compuestos Moleculares (PDF)</h3>
+                <div class="info-box">
+                    <p><strong>Archivo:</strong> <code>assets/pdf/CLASE_05_2027-V.pdf</code></p>
+                    <a class="action-btn" href="assets/pdf/CLASE_05_2027-V.pdf" target="_blank" rel="noopener noreferrer">👁️ Ver en nueva pestaña</a>
+                    <a class="action-btn secondary" href="assets/pdf/CLASE_05_2027-V.pdf" download>⬇️ Descargar PDF</a>
+                    <iframe class="pdf-viewer-frame" src="assets/pdf/CLASE_05_2027-V.pdf" title="Clase 5 - Compuestos Moleculares PDF"></iframe>
+                </div>
+
+                <h3>📝 Taller N° 4: Compuestos Moleculares - Geometría Molecular (PDF)</h3>
+                <div class="tip-box">
+                    <p><strong>Archivo:</strong> <code>assets/pdf/Taller_4_2026-2.pdf</code></p>
+                    <a class="action-btn" href="assets/pdf/Taller_4_2026-2.pdf" target="_blank" rel="noopener noreferrer">👁️ Ver en nueva pestaña</a>
+                    <a class="action-btn secondary" href="assets/pdf/Taller_4_2026-2.pdf" download>⬇️ Descargar PDF</a>
+                    <iframe class="pdf-viewer-frame" src="assets/pdf/Taller_4_2026-2.pdf" title="Taller 4 - Compuestos Moleculares PDF"></iframe>
+                </div>
+
+                <h3>🎥 Videos, Simuladores y Podcasts (Audios)</h3>
+                <div class="examples-grid">
+                    <div class="example-card">
+                        <h4>1. Video YouTube de la Clase</h4>
+                        <p><strong>Geometría Molecular (Analogía de los globos):</strong> Demostración visual de por qué los pares electrónicos adoptan ángulos específicos.</p>
+                        <a class="action-btn" href="https://youtu.be/jsB_RhS18_s" target="_blank" rel="noopener noreferrer">▶️ Ver en YouTube</a>
+                    </div>
+                    <div class="example-card">
+                        <h4>2. Video / Curso Recomendado</h4>
+                        <p><strong>Teoría RPECV y Estructuras de Lewis - Khan Academy:</strong> Explicaciones paso a paso y ejercicios guiados de enlaces químicos.</p>
+                        <a class="action-btn" href="https://es.khanacademy.org/science/chemistry/chemical-bonds" target="_blank" rel="noopener noreferrer">🌐 Ir a Khan Academy</a>
+                    </div>
+                    <div class="example-card">
+                        <h4>3. Simulador Interactivo PhET</h4>
+                        <p><strong>Formas de una Molécula:</strong> Construye moléculas 3D reales y observa el efecto de los pares libres en los ángulos de enlace.</p>
+                        <a class="action-btn" href="https://phet.colorado.edu/sims/html/molecule-shapes/latest/molecule-shapes_es.html" target="_blank" rel="noopener noreferrer">🧪 Abrir Simulador</a>
+                    </div>
+                </div>
+
+                <div class="bio-box">
+                    <h4>🎧 Audio / Podcast de Apoyo (Clase 5)</h4>
+                    <p>Reproductor local listo para el archivo <code>assets/media/podcast-clase5.mp3</code>:</p>
+                    <audio controls style="width:100%; margin:0.8rem 0;">
+                        <source src="assets/media/podcast-clase5.mp3" type="audio/mpeg" />
+                        Tu navegador no soporta la reproducción de audio HTML5.
+                    </audio>
+                    <p style="font-size:0.9rem;">También puedes explorar episodios de divulgación científica en <a href="https://es.khanacademy.org/science/chemistry/chemical-bonds" target="_blank" rel="noopener noreferrer" style="color:var(--eq-blue); font-weight:600;">Khan Academy Química</a> o subir tu propio resumen de audio en <code>assets/media/podcast-clase5.mp3</code>.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== QUIZ INTERACTIVO (52 PREGUNTAS, 10 AL AZAR CON PISTAS) ==================== -->
+        <section id="quiz" class="section">
+            <div class="card">
+                <h2>🎯 Quiz de Autoevaluación Interactivo</h2>
+                <p>Se seleccionan <strong>10 preguntas al azar</strong> de una base de datos de <strong>52 preguntas</strong> del Taller 4 y la Clase 5. Si fallas, recibirás una <strong>pista de orientación</strong> sin revelarte la respuesta para que puedas volver a intentarlo.</p>
+                <div id="quiz-container"></div>
+                <div style="text-align:center;margin-top:2rem;">
+                    <button class="calc-button" onclick="cargarQuiz()">🔄 Nueva ronda (10 preguntas al azar)</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <p style="font-size:1.2rem;margin-bottom:0.5rem;">Elementos de Química · UPCH</p>
+        <p>Comprender la materia - Cuidar la Vida</p>
+        <p style="margin-top:0.5rem;font-style:italic;">"Conocimiento transformador: Fomenta una visión integral de la química como disciplina que impulsa la innovación en salud."</p>
+        <p style="margin-top:2rem;font-size:0.9rem;">© 2026 · Material educativo para estudiantes de ciencias de la salud</p>
+    </footer>
+
+    <script>
+        // ============================================================
+        //  NAVEGACIÓN Y PESTAÑAS
+        // ============================================================
+        function showSection(sectionId, btn) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showTab(groupId, tabId, btn) {
+            const group = document.getElementById(groupId);
+            group.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            group.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            if (btn) btn.classList.add('active');
+        }
+
+        function toggleMap(node) {
+            node.parentElement.classList.toggle('open');
+        }
+
+        function toggleDefinition(el) {
+            const def = el.querySelector('.glossary-definition');
+            def.classList.toggle('show');
+            el.style.background = def.classList.contains('show') ? '#fff9e6' : 'var(--white)';
+        }
+
+        // ============================================================
+        //  FLASHCARDS (20 tarjetas)
+        // ============================================================
+        const flashcards = [
+            { q: '¿Qué es una estructura de Lewis?', a: 'Representación gráfica de enlaces y pares libres en una molécula.' },
+            { q: '¿Qué átomo suele ser el central en una estructura de Lewis?', a: 'El menos electronegativo (excepto H y F).' },
+            { q: '¿Cuántos electrones de valencia tiene el carbono?', a: '4.' },
+            { q: '¿Cuál es la fórmula para calcular el número de enlaces en Lewis?', a: '(e⁻ octeto - e⁻ valencia) / 2.' },
+            { q: '¿Qué es la regla del octeto?', a: 'Tendencia a tener 8 electrones en la capa de valencia.' },
+            { q: '¿Qué excepción presenta el BeCl₂?', a: 'Octeto incompleto (el Be solo tiene 4 electrones).' },
+            { q: '¿Qué molécula es un radical libre con número impar de electrones?', a: 'NO (óxido nítrico).' },
+            { q: '¿Qué elemento puede expandir su octeto?', a: 'Fósforo (P), azufre (S), cloro (Cl), entre otros del tercer período.' },
+            { q: '¿Cuál es la geometría del metano (CH₄)?', a: 'Tetraédrica (109.5°).' },
+            { q: '¿Cuántos pares enlazantes y libres tiene el agua?', a: '2 PE y 2 PL.' },
+            { q: '¿Qué geometría presenta el NH₃?', a: 'Pirámide trigonal (107.8°).' },
+            { q: '¿Cuál es la geometría del CO₂?', a: 'Lineal (180°).' },
+            { q: '¿Qué ángulo tiene una molécula tetraédrica?', a: '109.5°.' },
+            { q: '¿Qué teoría se usa para predecir geometría molecular?', a: 'RPECV (Repulsión de Pares de Electrones de Valencia).' },
+            { q: '¿Los enlaces múltiples se cuentan como un solo par en RPECV?', a: 'Sí.' },
+            { q: '¿Qué geometría tiene el BF₃?', a: 'Trigonal plana (120°).' },
+            { q: '¿Qué es un par libre?', a: 'Par de electrones no compartidos.' },
+            { q: '¿Qué es un par enlazante?', a: 'Par de electrones compartido en un enlace.' },
+            { q: '¿Qué molécula tiene geometría angular?', a: 'H₂O (agua) o SO₂.' },
+            { q: '¿Cómo influyen los pares libres en los ángulos de enlace?', a: 'Comprimen los ángulos, haciéndolos menores (ej. agua 104.5°).' }
+        ];
+
+        let fcIndex = 0, fcFlipped = false, fcGood = 0, fcBad = 0, fcDone = false;
+
+        function fcUpdateStats() {
+            document.getElementById('fc-good').textContent = fcGood;
+            document.getElementById('fc-bad').textContent = fcBad;
+            document.getElementById('fc-left').textContent = Math.max(0, flashcards.length - fcIndex);
+            const tg = parseInt(localStorage.getItem('fcTotalGood') || '0', 10);
+            const tb = parseInt(localStorage.getItem('fcTotalBad') || '0', 10);
+            document.getElementById('fc-hist').textContent = tg + ' ✓ / ' + tb + ' ✗';
+            document.getElementById('fc-bar').style.width = (fcIndex / flashcards.length * 100) + '%';
+        }
+
+        function fcRenderCard() {
+            const card = document.getElementById('fc-card');
+            card.classList.remove('flipped');
+            fcFlipped = false;
+            document.getElementById('fc-question').textContent = flashcards[fcIndex].q;
+            document.getElementById('fc-answer').textContent = flashcards[fcIndex].a;
+            document.getElementById('btn-fc-good').disabled = true;
+            document.getElementById('btn-fc-bad').disabled = true;
+            fcUpdateStats();
+        }
+
+        function flipCard() {
+            if (fcDone) return;
+            const card = document.getElementById('fc-card');
+            card.classList.toggle('flipped');
+            fcFlipped = card.classList.contains('flipped');
+            document.getElementById('btn-fc-good').disabled = !fcFlipped;
+            document.getElementById('btn-fc-bad').disabled = !fcFlipped;
+        }
+
+        function gradeCard(wasGood) {
+            if (!fcFlipped || fcDone) return;
+            if (wasGood) {
+                fcGood++;
+                localStorage.setItem('fcTotalGood', String(parseInt(localStorage.getItem('fcTotalGood') || '0', 10) + 1));
+            } else {
+                fcBad++;
+                localStorage.setItem('fcTotalBad', String(parseInt(localStorage.getItem('fcTotalBad') || '0', 10) + 1));
+            }
+            fcIndex++;
+            if (fcIndex < flashcards.length) fcRenderCard();
+            else fcFinish();
+        }
+
+        function fcFinish() {
+            fcDone = true;
+            document.getElementById('fc-scene').style.display = 'none';
+            document.getElementById('fc-controls').style.display = 'none';
+            const total = fcGood + fcBad;
+            const pct = Math.round(fcGood / total * 100);
+            let msg = pct >= 80 ? ' 🎉 ¡Excelente! Dominas el tema.' : (pct >= 60 ? ' 💪 ¡Bien! Repasa las que fallaste.' : ' 📚 Necesitas repasar: vuelve a la pestaña Conceptos.');
+            const sum = document.getElementById('fc-summary');
+            sum.innerHTML = '<strong>📊 Resumen de la sesión:</strong><br>✅ Buenas: ' + fcGood + ' &nbsp; ❌ Malas: ' + fcBad + '<br>Precisión: <strong>' + pct + '%</strong><br>' + msg;
+            sum.classList.add('show');
+            fcUpdateStats();
+        }
+
+        function resetFlashcards() {
+            fcIndex = 0; fcGood = 0; fcBad = 0; fcDone = false;
+            document.getElementById('fc-scene').style.display = 'block';
+            document.getElementById('fc-controls').style.display = 'flex';
+            document.getElementById('fc-summary').classList.remove('show');
+            fcRenderCard();
+        }
+
+        function borrarHistorial() {
+            localStorage.removeItem('fcTotalGood');
+            localStorage.removeItem('fcTotalBad');
+            fcUpdateStats();
+        }
+
+        // ============================================================
+        //  HERRAMIENTAS INTERACTIVAS
+        // ============================================================
+        const electronegatividades = {
+            H: 2.20, C: 2.55, N: 3.04, O: 3.44, F: 3.98,
+            Na: 0.93, Mg: 1.31, Al: 1.61, Si: 1.90, P: 2.19,
+            S: 2.58, Cl: 3.16, K: 0.82, Ca: 1.00, Br: 2.96, I: 2.66
+        };
+
+        function calcularDeltaEN() {
+            const e1 = document.getElementById('en-elem1').value;
+            const e2 = document.getElementById('en-elem2').value;
+            const delta = Math.abs(electronegatividades[e1] - electronegatividades[e2]);
+            const res = document.getElementById('resultado-deltaEN');
+            let tipo = delta > 1.7 ? '⚡ Enlace iónico' : (delta > 0.4 ? '🧪 Enlace covalente polar' : '🔗 Enlace covalente apolar (o no polar)');
+            res.innerHTML = 'ΔEN (' + e1 + ' - ' + e2 + ') = <strong>' + delta.toFixed(2) + '</strong><br>Tipo de enlace: ' + tipo;
+            res.classList.add('show');
+        }
+
+        function predecirGeometria() {
+            const pe = parseInt(document.getElementById('geom-pe').value, 10);
+            const pl = parseInt(document.getElementById('geom-pl').value, 10);
+            const res = document.getElementById('resultado-geometria');
+            let nombre = 'Combinación no contemplada', angulo = '—';
+            if (pe === 2 && pl === 0) { nombre = 'Lineal'; angulo = '180°'; }
+            else if (pe === 3 && pl === 0) { nombre = 'Trigonal plana'; angulo = '120°'; }
+            else if (pe === 3 && pl === 1) { nombre = 'Piramidal trigonal'; angulo = '107.8°'; }
+            else if (pe === 2 && pl === 2) { nombre = 'Angular (variante tetraédrica)'; angulo = '104.5°'; }
+            else if (pe === 2 && pl === 1) { nombre = 'Angular (variante trigonal)'; angulo = '< 120°'; }
+            else if (pe === 4 && pl === 0) { nombre = 'Tetraédrica'; angulo = '109.5°'; }
+            res.innerHTML = '<strong>Geometría:</strong> ' + nombre + '<br><strong>Ángulo de enlace aproximado:</strong> ' + angulo;
+            res.classList.add('show');
+        }
+
+        // ============================================================
+        //  QUIZ INTERACTIVO: BASE DE DATOS DE 52 PREGUNTAS (CON PISTAS)
+        // ============================================================
+        const preguntasBase = [
+            // --- Verdadero / Falso (Taller 4, Preguntas 1 y 2) ---
+            { pregunta: 'V/F: La estructura de Lewis siempre indica la forma tridimensional exacta de la molécula.', opciones: ['Verdadero', 'Falso'], correcta: 1, pista: 'Piensa en cómo se dibuja una molécula en papel frente a cómo se orientan los electrones en el espacio 3D según RPECV.', explicacion: 'Falso. La estructura de Lewis es una representación plana (2D); la forma tridimensional real se determina con la teoría RPECV.' },
+            { pregunta: 'V/F: En una estructura de Lewis, el átomo central suele ser el más electronegativo.', opciones: ['Verdadero', 'Falso'], correcta: 1, pista: 'Recuerda quién prefiere compartir más electrones y atraer menos fuertemente hacia los extremos.', explicacion: 'Falso. El átomo central suele ser el menos electronegativo (con excepción de H y F, que siempre son terminales).' },
+            { pregunta: 'V/F: El átomo de hidrógeno cumple con la Regla del Octeto cuando es parte de una molécula.', opciones: ['Verdadero', 'Falso'], correcta: 1, pista: 'Revisa cuántos electrones necesita el hidrógeno para completar su primer nivel de energía.', explicacion: 'Falso. El hidrógeno alcanza estabilidad con 2 electrones (regla del dúo), no con 8.' },
+            { pregunta: 'V/F: Una molécula tiende a adoptar una geometría con la mínima repulsión electrónica.', opciones: ['Verdadero', 'Falso'], correcta: 0, pista: 'Los electrones tienen cargas iguales y buscan estar lo más lejos posible entre sí.', explicacion: 'Verdadero. Según RPECV, los grupos electrónicos se orientan para minimizar las repulsiones y alcanzar menor energía.' },
+            { pregunta: 'V/F: Las repulsiones entre pares libres siempre son mayores que las repulsiones entre pares enlazantes.', opciones: ['Verdadero', 'Falso'], correcta: 0, pista: 'Recuerda la jerarquía PL-PL > PL-PE > PE-PE en la teoría RPECV.', explicacion: 'Verdadero. Los pares libres (PL) ocupan mayor volumen alrededor del átomo central y repelen más que los pares enlazantes (PE).' },
+            { pregunta: 'V/F: La mínima repulsión entre pares libres y enlazantes da como resultado moléculas siempre planas.', opciones: ['Verdadero', 'Falso'], correcta: 1, pista: 'Piensa en la forma real de CH₄, NH₃ y H₂O.', explicacion: 'Falso. Los pares libres y enlazantes se orientan en tres dimensiones, generando geometrías no planas como tetraédrica o piramidal.' },
+            { pregunta: 'V/F: La geometría de la molécula está referida siempre al átomo central.', opciones: ['Verdadero', 'Falso'], correcta: 0, pista: 'En RPECV, ¿dónde se cuentan los pares enlazantes y los pares libres?', explicacion: 'Verdadero. La geometría se predice analizando los PE y PL alrededor del átomo central.' },
+            { pregunta: 'V/F: La geometría molecular es la disposición tridimensional de los átomos que conforman una molécula.', opciones: ['Verdadero', 'Falso'], correcta: 0, pista: 'Es la definición fundamental vista en la pestaña Geometría Molecular.', explicacion: 'Verdadero. Es la vista real en el espacio 3D de la molécula.' },
+            { pregunta: 'V/F: En la estructura de Lewis se usan los electrones de valencia del átomo involucrado en el enlace.', opciones: ['Verdadero', 'Falso'], correcta: 0, pista: 'Los electrones internos no participan en la formación de enlaces covalentes.', explicacion: 'Verdadero. Solo los electrones de la capa de valencia se representan y comparten en la estructura de Lewis.' },
+
+            // --- Moléculas del Taller 4: SiCl4, PCl3, C2N2, ONBr, NOF3 ---
+            { pregunta: '¿Cuál es la geometría molecular del SiCl₄ y cuántos pares libres tiene el átomo central (Si)?', opciones: ['Tetraédrica, 0 PL', 'Piramidal trigonal, 1 PL', 'Angular, 2 PL', 'Trigonal plana, 0 PL'], correcta: 0, pista: 'El silicio está en el grupo IVA (4 e⁻ de valencia) y se une a 4 átomos de cloro.', explicacion: 'El SiCl₄ tiene 4 PE y 0 PL en el silicio, por lo que su geometría es tetraédrica (109.5°).' },
+            { pregunta: '¿Cuántos pares de electrones libres tiene el átomo central en el PCl₃?', opciones: ['0', '1', '2', '3'], correcta: 1, pista: 'Revisa cuántos electrones de valencia tiene el fósforo (grupo VA) y cuántos usa para enlazarse con los 3 cloros.', explicacion: 'El fósforo usa 3 de sus 5 e⁻ de valencia para enlazar 3 Cl, quedándole 1 par libre (geometría piramidal trigonal).' },
+            { pregunta: '¿Qué geometría molecular presenta cada átomo de carbono en el C₂N₂ (cianógeno, N≡C–C≡N)?', opciones: ['Lineal', 'Trigonal plana', 'Tetraédrica', 'Angular'], correcta: 0, pista: 'Recuerda que en RPECV un enlace triple cuenta como un solo par enlazante (PE).', explicacion: 'Cada carbono tiene 2 PE (un triple enlace y uno simple) y 0 PL, por lo que es lineal (180°).' },
+            { pregunta: 'En la molécula ONBr (O=N–Br), ¿cuál es la geometría alrededor del átomo central (N)?', opciones: ['Lineal', 'Angular', 'Trigonal plana', 'Tetraédrica'], correcta: 1, pista: 'El nitrógeno forma 1 enlace doble con O, 1 simple con Br y conserva 1 par libre.', explicacion: 'Tiene 2 PE y 1 PL en el nitrógeno, resultando en una geometría angular (variante trigonal, <120°).' },
+            { pregunta: 'En el NOF₃, el átomo central es N unido a un O y tres F. ¿Qué geometría presenta?', opciones: ['Tetraédrica', 'Piramidal trigonal', 'Trigonal plana', 'Angular'], correcta: 0, pista: 'Cuenta cuántos átomos rodean directamente al nitrógeno central y si le quedan pares libres.', explicacion: 'El nitrógeno tiene 4 PE y 0 PL alrededor, adoptando una geometría tetraédrica.' },
+
+            // --- Cuadros del Taller 4: H2S, NCl3, SO2, H2SO3, CF4, AlBr3, H3PO3, AsCl3 ---
+            { pregunta: '¿Cuál es la geometría molecular del H₂S (sulfuro de hidrógeno)?', opciones: ['Lineal', 'Angular', 'Trigonal plana', 'Piramidal trigonal'], correcta: 1, pista: 'El azufre está en el mismo grupo que el oxígeno (6 e⁻ de valencia) y se une a 2 hidrógenos.', explicacion: 'El H₂S tiene 2 PE y 2 PL en el azufre, por lo que su geometría es angular (similar al agua).' },
+            { pregunta: '¿Cuántos enlaces y pares libres en el átomo central presenta el NCl₃?', opciones: ['3 enlaces, 1 PL', '3 enlaces, 0 PL', '4 enlaces, 0 PL', '2 enlaces, 2 PL'], correcta: 0, pista: 'El nitrógeno es del grupo VA y forma enlaces simples con cada átomo de cloro.', explicacion: 'El NCl₃ tiene 3 PE (enlaces simples) y 1 PL en el nitrógeno; su geometría es piramidal trigonal.' },
+            { pregunta: '¿Qué geometría molecular tiene el SO₂ (dióxido de azufre)?', opciones: ['Lineal', 'Angular (<120°)', 'Trigonal plana', 'Tetraédrica'], correcta: 1, pista: 'El azufre central forma enlaces con 2 oxígenos y además conserva un par de electrones libres.', explicacion: 'Con 2 PE y 1 PL en el azufre, el SO₂ adopta una geometría angular variante trigonal plana (<120°).' },
+            { pregunta: 'En el H₂SO₃ (ácido sulfuroso), ¿qué geometría presenta el átomo central de azufre (S)?', opciones: ['Trigonal plana', 'Piramidal trigonal', 'Tetraédrica', 'Lineal'], correcta: 1, pista: 'En los oxácidos los H van unidos a los O. El S se une a 3 O y conserva 1 par libre.', explicacion: 'El azufre tiene 3 PE y 1 PL en el H₂SO₃, por lo que presenta geometría piramidal trigonal.' },
+            { pregunta: '¿Cuál es la geometría molecular del CF₄ (tetrafluoruro de carbono)?', opciones: ['Trigonal plana', 'Tetraédrica', 'Angular', 'Lineal'], correcta: 1, pista: 'El carbono tiene 4 e⁻ de valencia y los usa todos para unirse a 4 átomos de flúor.', explicacion: 'Con 4 PE y 0 PL alrededor del carbono, la geometría es tetraédrica (109.5°).' },
+            { pregunta: '¿Qué geometría molecular y qué excepción presenta el AlBr₃?', opciones: ['Trigonal plana, octeto incompleto', 'Piramidal, octeto completo', 'Tetraédrica, octeto expandido', 'Angular, número impar'], correcta: 0, pista: 'El aluminio tiene solo 3 e⁻ de valencia (grupo IIIA) y forma 3 enlaces simples.', explicacion: 'AlBr₃ tiene 3 PE y 0 PL (trigonal plana, 120°) y el Al queda con 6 e⁻ (octeto incompleto).' },
+            { pregunta: 'En el H₃PO₃ (ácido fosforoso), ¿cuántos pares enlazantes (PE) rodean al fósforo central en su estructura estable?', opciones: ['2', '3', '4', '5'], correcta: 2, pista: 'El fósforo puede enlazarse a un =O, dos –OH y un –H directamente.', explicacion: 'Presenta 4 PE y 0 PL alrededor del P, adoptando una geometría tetraédrica.' },
+            { pregunta: '¿Cuál es la geometría molecular del AsCl₃?', opciones: ['Trigonal plana', 'Piramidal trigonal', 'Tetraédrica', 'Angular'], correcta: 1, pista: 'El arsénico (As) pertenece al grupo VA, igual que el nitrógeno y el fósforo.', explicacion: 'El AsCl₃ tiene 3 PE y 1 PL en el arsénico, por lo que es piramidal trigonal.' },
+
+            // --- Más moléculas del Taller 4: SeBr2, CH3OH, CH3F, SO3, CH2Br2, N2O, HSCN, SCl2 ---
+            { pregunta: '¿Qué geometría molecular tiene el SeBr₂?', opciones: ['Lineal', 'Angular', 'Trigonal plana', 'Tetraédrica'], correcta: 1, pista: 'El selenio (Se) está en el grupo VIA (6 e⁻ de valencia), igual que el oxígeno y el azufre.', explicacion: 'Tiene 2 PE y 2 PL en el selenio, dando geometría angular.' },
+            { pregunta: 'En el metanol (CH₃OH), ¿cuál es la geometría alrededor del carbono y del oxígeno respectivamente?', opciones: ['Tetraédrica y angular', 'Trigonal plana y lineal', 'Tetraédrica y lineal', 'Piramidal y angular'], correcta: 0, pista: 'Analiza el C con 4 enlaces simples y el O con 2 enlaces simples y 2 pares libres.', explicacion: 'El C tiene 4 PE y 0 PL (tetraédrica) y el O tiene 2 PE y 2 PL (angular).' },
+            { pregunta: '¿Cuál es la geometría molecular del CH₃F (fluorometano)?', opciones: ['Trigonal plana', 'Piramidal trigonal', 'Tetraédrica', 'Angular'], correcta: 2, pista: 'El carbono forma 4 enlaces simples (3 con H y 1 con F) sin pares libres.', explicacion: 'Presenta 4 PE y 0 PL en el carbono, resultando en geometría tetraédrica.' },
+            { pregunta: '¿Qué geometría molecular presenta el SO₃ (trióxido de azufre)?', opciones: ['Piramidal trigonal', 'Trigonal plana', 'Angular', 'Tetraédrica'], correcta: 1, pista: 'El azufre se enlaza a los 3 átomos de oxígeno y no le quedan pares libres.', explicacion: 'Con 3 PE y 0 PL alrededor del azufre, la geometría es trigonal plana (120°).' },
+            { pregunta: '¿Cuál es la geometría del CH₂Br₂?', opciones: ['Tetraédrica', 'Trigonal plana', 'Angular', 'Lineal'], correcta: 0, pista: 'Revisa los enlaces alrededor del carbono central (2 H y 2 Br).', explicacion: 'El carbono tiene 4 PE y 0 PL, adoptando geometría tetraédrica.' },
+            { pregunta: '¿Qué geometría molecular presenta el N₂O (óxido nitroso)?', opciones: ['Lineal', 'Angular', 'Trigonal plana', 'Piramidal'], correcta: 0, pista: 'El átomo central (N) se une a los otros dos átomos sin pares libres.', explicacion: 'Tiene 2 PE y 0 PL en el átomo central, por lo que su geometría es lineal (180°).' },
+            { pregunta: 'En la molécula HSCN (ácido tiociánico), ¿qué geometría presenta el carbono central?', opciones: ['Lineal', 'Angular', 'Trigonal plana', 'Tetraédrica'], correcta: 0, pista: 'El carbono está unido únicamente al S y al N mediante enlaces múltiples sin pares libres.', explicacion: 'Con 2 PE y 0 PL, la geometría alrededor del carbono es lineal (180°).' },
+            { pregunta: '¿Cuántos pares libres tiene el azufre en el SCl₂ y qué geometría adopta?', opciones: ['2 PL, angular', '1 PL, piramidal', '0 PL, lineal', '0 PL, tetraédrica'], correcta: 0, pista: 'El azufre (grupo VIA) forma 2 enlaces simples con los cloros.', explicacion: 'El SCl₂ tiene 2 PE y 2 PL en el azufre, lo que produce una geometría angular.' },
+
+            // --- Biomoléculas y fármacos (Taller 4 y Clase 5) ---
+            { pregunta: 'En la glicina (H₂N–CH₂–COOH), ¿qué geometría presenta el nitrógeno del grupo amino (–NH₂)?', opciones: ['Tetraédrica', 'Piramidal trigonal', 'Trigonal plana', 'Angular'], correcta: 1, pista: 'El nitrógeno forma 3 enlaces simples (2 con H y 1 con C) y conserva 1 par libre.', explicacion: 'Tiene 3 PE y 1 PL, por lo que es piramidal trigonal (~107.8°).' },
+            { pregunta: 'En la glicina, ¿cuál es la geometría del carbono del grupo carboxilo (–COOH)?', opciones: ['Tetraédrica', 'Trigonal plana', 'Lineal', 'Angular'], correcta: 1, pista: 'El carbono carboxílico tiene un doble enlace C=O y dos enlaces simples.', explicacion: 'Al tener 3 PE y 0 PL, su geometría es trigonal plana (120°).' },
+            { pregunta: 'En la glicina, ¿qué geometría presenta el oxígeno del grupo –OH?', opciones: ['Lineal', 'Angular', 'Trigonal plana', 'Tetraédrica'], correcta: 1, pista: 'El oxígeno se enlaza a C y H, y además posee 2 pares de electrones libres.', explicacion: 'Con 2 PE y 2 PL, el oxígeno tiene geometría angular (~104.5°).' },
+            { pregunta: 'En la cisteína, ¿qué geometría molecular tiene el átomo de azufre del grupo –SH?', opciones: ['Lineal', 'Angular', 'Trigonal plana', 'Tetraédrica'], correcta: 1, pista: 'El azufre se comporta de manera análoga al oxígeno en un grupo –OH.', explicacion: 'El azufre tiene 2 PE y 2 PL, por lo que presenta geometría angular.' },
+            { pregunta: 'En la cisteína, ¿cuál es la geometría del carbono central unido a –NH₂, –COOH, –CH₂SH y –H?', opciones: ['Tetraédrica', 'Trigonal plana', 'Piramidal trigonal', 'Lineal'], correcta: 0, pista: 'Cuenta cuántos enlaces simples rodean a ese carbono alfa.', explicacion: 'Tiene 4 PE y 0 PL, lo que corresponde a una geometría tetraédrica (109.5°).' },
+            { pregunta: 'En el ácido acético (CH₃COOH), ¿qué geometría tiene el carbono del grupo metilo (–CH₃)?', opciones: ['Tetraédrica (109.5°)', 'Trigonal plana (120°)', 'Angular (104.5°)', 'Lineal (180°)'], correcta: 0, pista: 'Ese carbono está unido a 3 hidrógenos y al otro carbono mediante enlaces simples.', explicacion: 'El C₁ tiene 4 PE y 0 PL, por lo que su geometría es tetraédrica (109.5°).' },
+            { pregunta: 'En el alcohol vinílico (H–O–CH=CH₂), ¿qué geometría presentan ambos átomos de carbono?', opciones: ['Tetraédrica', 'Trigonal plana', 'Lineal', 'Angular'], correcta: 1, pista: 'Recuerda que el doble enlace C=C cuenta como 1 solo par enlazante en RPECV.', explicacion: 'Cada carbono tiene 3 PE y 0 PL, resultando en geometría trigonal plana (~120°).' },
+            { pregunta: 'En la teobromina/cafeína (estructura aromática con N y O), ¿cuántos pares de electrones libres posee un oxígeno carbonílico (=O)?', opciones: ['1', '2', '3', '4'], correcta: 1, pista: 'El oxígeno tiene 6 e⁻ de valencia y comparte 2 en el doble enlace.', explicacion: 'Un oxígeno con doble enlace (=O) tiene 2 pares de electrones libres (4 electrones no enlazantes).' },
+            { pregunta: 'En la melatonina, el átomo de oxígeno del grupo éter (CH₃–O–C) posee 2 pares libres. ¿Cuál es su geometría?', opciones: ['Lineal', 'Angular', 'Trigonal plana', 'Tetraédrica'], correcta: 1, pista: 'Tiene 2 enlaces simples (PE) y 2 pares libres (PL).', explicacion: 'Con 2 PE y 2 PL, el oxígeno presenta geometría angular.' },
+            { pregunta: 'En la melatonina, el carbono del grupo metilo terminal (–CH₃) tiene geometría:', opciones: ['Tetraédrica', 'Trigonal plana', 'Piramidal trigonal', 'Lineal'], correcta: 0, pista: 'Cuenta los 4 enlaces simples que rodean a ese carbono.', explicacion: 'Posee 4 PE y 0 PL, dando geometría tetraédrica (109.5°).' },
+
+            // --- Octeto incompleto y expandido (Taller 4 - Reforzamiento) ---
+            { pregunta: 'En el AlH₃ (hidruro de aluminio), ¿el átomo central cumple con la regla del octeto?', opciones: ['Sí, tiene 8 e⁻', 'No, tiene octeto incompleto (6 e⁻)', 'No, tiene octeto expandido (10 e⁻)', 'Es un radical libre'], correcta: 1, pista: 'El aluminio (grupo IIIA) solo forma 3 enlaces simples con el hidrógeno.', explicacion: 'No cumple; es una excepción de octeto incompleto con solo 6 e⁻ alrededor del Al.' },
+            { pregunta: '¿Qué tipo de excepción al octeto presenta el B(CH₃)₃?', opciones: ['Octeto incompleto', 'Octeto expandido', 'Número impar de electrones', 'No es excepción'], correcta: 0, pista: 'El boro (B) es del grupo IIIA y es uno de los elementos clásicos que quedan con 6 e⁻.', explicacion: 'El boro solo tiene 3 enlaces simples (6 e⁻), formando un octeto incompleto.' },
+            { pregunta: 'En el H₃BO₃ (ácido bórico), ¿cuántos electrones rodean al boro central?', opciones: ['4 e⁻', '6 e⁻', '8 e⁻', '10 e⁻'], correcta: 1, pista: 'El boro se enlaza a 3 grupos –OH sin pares libres.', explicacion: 'El boro tiene 3 enlaces simples (6 e⁻), por lo que presenta octeto incompleto.' },
+            { pregunta: '¿Cuál de las siguientes moléculas presenta octeto expandido en su átomo central?', opciones: ['H₃BO₃', 'H₃PO₄', 'CH₄', 'NH₃'], correcta: 1, pista: 'Busca el elemento que pertenezca al 3er período o superior con orbitales d disponibles.', explicacion: 'El H₃PO₄ tiene fósforo (3er período), capaz de expandir su octeto a 10 e⁻.' },
+            { pregunta: 'El HIO₂ (ácido yodoso) presenta un átomo central de yodo (I) del 5° período. ¿Puede presentar octeto expandido?', opciones: ['Sí, dispone de orbitales d', 'No, solo tiene orbitales s y p', 'No, solo el carbono expande octeto', 'Solo si tiene carga negativa'], correcta: 0, pista: 'Los elementos no metálicos desde el 3er período en adelante tienen orbitales d vacíos.', explicacion: 'Sí, el yodo al estar en el 5° período puede expandir su octeto.' },
+            { pregunta: 'En el H₂SO₂, el azufre (S) se encuentra en el 3er período. ¿Por qué puede formar más de 4 enlaces en ciertos oxácidos?', opciones: ['Porque tiene orbitales d disponibles', 'Porque es muy electronegativo', 'Porque cumple la regla del dúo', 'Porque es un metal alcalino'], correcta: 0, pista: 'Recuerda qué orbitales aparecen a partir del nivel energético n = 3.', explicacion: 'Los elementos del 3er período en adelante tienen orbitales d disponibles para expandir el octeto.' },
+
+            // --- Ángulos de enlace (Taller 4 - Reforzamiento) ---
+            { pregunta: '¿Cuál es el ángulo de enlace aproximado en el átomo de carbono del H₂CO₃ (ácido carbónico)?', opciones: ['104.5°', '109.5°', '120°', '180°'], correcta: 2, pista: 'El carbono se une a un =O y dos –OH (3 PE, 0 PL).', explicacion: 'Tiene geometría trigonal plana, por lo que el ángulo es aproximadamente 120°.' },
+            { pregunta: 'En la metilamina (CH₃NH₂), ¿cuál es el ángulo de enlace aproximado alrededor del carbono?', opciones: ['104.5°', '109.5°', '120°', '180°'], correcta: 1, pista: 'El carbono está unido a 3 H y 1 N mediante enlaces simples (4 PE, 0 PL).', explicacion: 'Su geometría es tetraédrica, con un ángulo aproximado de 109.5°.' },
+            { pregunta: '¿Cuál es el ángulo de enlace H–C–C en el etino o acetileno (C₂H₂)?', opciones: ['104.5°', '109.5°', '120°', '180°'], correcta: 3, pista: 'El triple enlace entre carbonos cuenta como un solo par enlazante (2 PE, 0 PL).', explicacion: 'Cada carbono es lineal, por lo que el ángulo de enlace es 180°.' },
+            { pregunta: 'En el ácido oxálico (C₂H₂O₄, HOOC–COOH), ¿qué ángulo de enlace aproxima cada átomo de carbono?', opciones: ['104.5°', '109.5°', '120°', '180°'], correcta: 2, pista: 'Cada carbono forma un doble enlace con O, un enlace simple con OH y otro con el otro C.', explicacion: 'Cada carbono tiene 3 PE y 0 PL (trigonal plana), con ángulo aproximado de 120°.' },
+
+            // --- Relación de geometrías y conceptos adicionales (Clase 5) ---
+            { pregunta: '¿Cuál es el orden correcto de repulsión electrónica según la teoría RPECV?', opciones: ['PE–PE > PL–PE > PL–PL', 'PL–PL > PL–PE > PE–PE', 'PL–PE > PE–PE > PL–PL', 'Todas son iguales'], correcta: 1, pista: 'Los pares libres ocupan más espacio y se repelen con mayor intensidad que los pares compartidos.', explicacion: 'El orden correcto de mayor a menor repulsión es: PL–PL > PL–PE > PE–PE.' },
+            { pregunta: '¿Cuántos enlaces totales tiene la estructura de Lewis del HNO₃ según la fórmula (#enlaces = (e⁻ octeto - e⁻ valencia)/2)?', opciones: ['3', '4', '5', '6'], correcta: 2, pista: 'Calcula e⁻ octeto = 1(2) + 1(8) + 3(8) = 34 y e⁻ valencia = 1(1) + 1(5) + 3(6) = 24.', explicacion: '(34 - 24) / 2 = 5 enlaces en la estructura del HNO₃.' }
+        ];
+
+        let preguntasActuales = [];
+        let quizIndex = 0;
+        let aciertosPrimerIntento = 0;
+        let falloEnPreguntaActual = false;
+
+        function cargarQuiz() {
+            const shuffled = [...preguntasBase];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            preguntasActuales = shuffled.slice(0, 10);
+            quizIndex = 0;
+            aciertosPrimerIntento = 0;
+            falloEnPreguntaActual = false;
+            mostrarPregunta();
+        }
+
+        function mostrarPregunta() {
+            const container = document.getElementById('quiz-container');
+            if (quizIndex >= preguntasActuales.length) {
+                const total = preguntasActuales.length;
+                const pct = Math.round(aciertosPrimerIntento / total * 100);
+                let msg = pct >= 80 ? '🎉 ¡Excelente dominio de la Clase 5 y el Taller 4!' :
+                          (pct >= 60 ? '💪 ¡Buen trabajo! Repasa las pistas de los temas que te costaron.' :
+                           '📚 Vuelve a revisar la pestaña Conceptos y realiza otra ronda aleatoria.');
+                container.innerHTML = `
+                    <div class="quiz-container" style="text-align:center;">
+                        <h3 style="color:var(--eq-gold);">¡Ronda completada!</h3>
+                        <p style="font-size:1.5rem; margin:0.8rem 0;">✅ ${aciertosPrimerIntento} de ${total} acertadas al primer intento</p>
+                        <p style="font-size:1.2rem;">Precisión inicial: <strong>${pct}%</strong></p>
+                        <p style="margin-top:0.8rem;">${msg}</p>
+                        <button class="calc-button" onclick="cargarQuiz()" style="margin-top:1.5rem;">🔄 Nueva ronda (10 al azar)</button>
+                    </div>
+                `;
+                return;
+            }
+
+            falloEnPreguntaActual = false;
+            const q = preguntasActuales[quizIndex];
+            const opcionesHtml = q.opciones.map((opt, idx) =>
+                `<button class="quiz-option" onclick="responderPregunta(${quizIndex}, ${idx}, this)">${opt}</button>`
+            ).join('');
+
+            container.innerHTML = `
+                <div class="quiz-container">
+                    <div class="quiz-progress">
+                        <span>Pregunta ${quizIndex + 1} de ${preguntasActuales.length}</span>
+                        <span>✅ Aciertos al 1er intento: ${aciertosPrimerIntento}</span>
+                    </div>
+                    <div class="quiz-question">${q.pregunta}</div>
+                    <div class="quiz-options">${opcionesHtml}</div>
+                    <div class="quiz-feedback" id="feedback-actual"></div>
+                    <div id="next-btn-wrap" style="text-align:right; margin-top:1rem; display:none;">
+                        <button class="calc-button" style="background:var(--eq-gold); color:var(--eq-dark); margin-top:0;" onclick="siguientePregunta()">Siguiente pregunta ➡️</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function responderPregunta(idx, opcionSeleccionada, btn) {
+            const q = preguntasActuales[idx];
+            const fb = document.getElementById('feedback-actual');
+            const opts = btn.parentElement.querySelectorAll('.quiz-option');
+
+            if (opcionSeleccionada === q.correcta) {
+                // Acierto: deshabilitar todas, marcar verde, mostrar explicación y botón siguiente
+                opts.forEach(o => o.disabled = true);
+                btn.classList.add('correct');
+                if (!falloEnPreguntaActual) {
+                    aciertosPrimerIntento++;
+                }
+                fb.className = 'quiz-feedback success';
+                fb.innerHTML = '<strong>✅ ¡Correcto!</strong> ' + q.explicacion;
+                fb.style.display = 'block';
+                document.getElementById('next-btn-wrap').style.display = 'block';
+            } else {
+                // Error: NO revelar ni marcar la correcta. Mostrar pista y permitir reintentar.
+                falloEnPreguntaActual = true;
+                btn.classList.add('incorrect');
+                btn.disabled = true;
+                fb.className = 'quiz-feedback hint';
+                fb.innerHTML = '<strong>💡 Pista para encontrar la respuesta:</strong> ' + q.pista + '<br><em style="font-size:0.9rem;">(Vuelve a intentarlo con otra opción)</em>';
+                fb.style.display = 'block';
+            }
+        }
+
+        function siguientePregunta() {
+            quizIndex++;
+            mostrarPregunta();
+        }
+
+        // ============================================================
+        //  INICIALIZACIÓN Y AMPLIACIÓN DE IMÁGENES
+        // ============================================================
+        document.addEventListener('DOMContentLoaded', function() {
+            fcRenderCard();
+            cargarQuiz();
+            const imagenes = document.querySelectorAll('.img-container img');
+            imagenes.forEach(img => {
+                img.style.cursor = 'pointer';
+                img.addEventListener('click', function() {
+                    window.open(this.src, '_blank');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
